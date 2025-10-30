@@ -2,21 +2,12 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import List
 
-from app.db.database import SessionLocal
+from app.apis.deps import get_db
 from app.repositories.todo_repository import TodoRepository
 from app.services.todo_service import TodoService
 from app.schemas import todos as schemas_todos
 
 router = APIRouter(prefix="/todos", tags=["todos"])
-
-
-# Dependency
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
 
 @router.get("/", response_model=List[schemas_todos.Todo])
